@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+    "collector",
+    "analyzer",
+    "notifier",
+    "ui",
+    "rustpulse",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["RustPulse Team"]
+license = "MIT"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# System monitoring
+sysinfo = "0.30"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# Logging and tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# TUI
+ratatui = "0.25"
+crossterm = "0.27"
+
+# Notifications
+notify-rust = "4.10"
+
+# HTTP client for webhooks
+reqwest = { version = "0.11", features = ["json"] }
+
+# Utilities
+chrono = { version = "0.4", features = ["serde"] }
+anyhow = "1.0"
+thiserror = "1.0"

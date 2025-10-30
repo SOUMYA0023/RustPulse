@@ -1,0 +1,29 @@
+# RustPulse Configuration File
+
+[general]
+# Polling interval in seconds (how often to collect metrics)
+poll_interval_secs = 2
+
+# Path to save metrics data (JSON format)
+data_file = "data.json"
+
+# Enable terminal UI dashboard
+enable_tui = true
+
+[analyzer]
+# Window size for moving average calculation
+window_size = 20
+
+# Threshold multipliers for anomaly detection
+# Value of 1.5 means alert if current value is 150% of baseline
+cpu_threshold = 1.5
+memory_threshold = 1.3
+network_threshold = 2.0
+
+[alerts]
+# Enable local desktop notifications
+enable_local = true
+
+# Discord webhook URL (optional)
+# Uncomment and add your webhook URL to enable Discord alerts
+# webhook_url = "https://discord.com/api/webhooks/YOUR_WEBHOOK_ID/YOUR_WEBHOOK_TOKEN"
